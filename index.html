@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ludo Pivi — Support</title>
+  <meta name="description" content="Support and help for Ludo Pivi — the classic dice board game. Contact, FAQ and privacy info.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --red: #E53935;
+      --green: #2F9E4F;
+      --yellow: #F5A800;
+      --blue: #1E88E5;
+
+      --bg: #FBFAF7;
+      --surface: #FFFFFF;
+      --surface-2: #F4F2EC;
+      --text: #1A1E27;
+      --muted: #5C6475;
+      --border: #E7E3DA;
+      --accent: #1E88E5;
+      --shadow: 0 1px 2px rgba(20,24,35,.04), 0 8px 30px rgba(20,24,35,.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171B22; --surface: #212630; --surface-2: #1C212A;
+        --text: #ECEEF3; --muted: #9AA2B1; --border: #303743;
+        --accent: #55A6F2;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.32);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(60rem 40rem at 100% -10%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 60%),
+        radial-gradient(50rem 40rem at -10% 110%, color-mix(in srgb, var(--red) 7%, transparent), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 6vw, 4.5rem) 1.25rem 4rem;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.5rem; }
+    .die {
+      width: 3.25rem; height: 3.25rem; flex: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: .55rem;
+      place-items: center;
+      transform: rotate(-6deg);
+    }
+    .pip { width: .5rem; height: .5rem; border-radius: 50%; }
+    .pip.tl { grid-area: 1/1; } .pip.tr { grid-area: 1/3; }
+    .pip.ml { grid-area: 2/1; } .pip.mr { grid-area: 2/3; }
+    .pip.bl { grid-area: 3/1; } .pip.br { grid-area: 3/3; }
+    .pip.r { background: var(--red); } .pip.g { background: var(--green); }
+    .pip.y { background: var(--yellow); } .pip.b { background: var(--blue); }
+
+    .wordmark { font-size: 1.9rem; font-weight: 800; letter-spacing: -.01em; line-height: 1; }
+    .wordmark .l1 { color: var(--red); } .wordmark .l2 { color: var(--green); }
+    .wordmark .l3 { color: var(--yellow); } .wordmark .l4 { color: var(--blue); }
+    .wordmark small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .35rem; }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.9rem);
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+      margin: .2rem 0 .6rem;
+    }
+    .lead { font-size: 1.1rem; color: var(--muted); max-width: 34rem; margin: 0; }
+
+    .contact {
+      margin-top: 2.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .contact .label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .contact .addr { font-size: 1.15rem; font-weight: 700; margin-top: .15rem; word-break: break-all; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--accent); color: #fff;
+      font-weight: 700; font-size: 1rem;
+      padding: .8rem 1.3rem; border-radius: 12px;
+      text-decoration: none;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+    .reply { font-size: .92rem; color: var(--muted); margin: .9rem 0 0; }
+
+    section { margin-top: 3rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+      color: var(--muted); margin: 0 0 1rem;
+    }
+    .eyebrow::before { content: ""; width: .65rem; height: .65rem; border-radius: 50%; background: var(--accent); }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0 1.15rem;
+      margin-bottom: .7rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    summary {
+      list-style: none; cursor: pointer;
+      font-weight: 700; font-size: 1.02rem;
+      padding: 1.05rem 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .chev {
+      flex: none; width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--surface-2); color: var(--muted);
+      display: grid; place-items: center; font-size: 1rem; font-weight: 800;
+      transition: transform .18s ease;
+    }
+    details[open] summary .chev { transform: rotate(45deg); }
+    summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; border-radius: 8px; }
+    details .answer { padding: 0 0 1.1rem; color: var(--muted); }
+    details .answer strong { color: var(--text); }
+
+    .flags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+    .flags span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: .25rem .7rem; font-size: .85rem; font-weight: 600; color: var(--text); }
+
+    footer {
+      margin-top: 3.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: .88rem;
+      display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; justify-content: space-between;
+    }
+    a.inline { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a.inline:hover { text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="die" aria-hidden="true">
+        <span class="pip tl r"></span>
+        <span class="pip tr g"></span>
+        <span class="pip ml y"></span>
+        <span class="pip mr b"></span>
+        <span class="pip bl b"></span>
+        <span class="pip br r"></span>
+      </div>
+      <div class="wordmark">
+        <span class="l1">L</span><span class="l2">u</span><span class="l3">d</span><span class="l4">o</span>
+        <span class="l3">P</span><span class="l4">i</span><span class="l1">v</span><span class="l2">i</span>
+        <small>Support &amp; Help</small>
+      </div>
+    </div>
+
+    <h1>How can we help?</h1>
+    <p class="lead">Thanks for playing Ludo Pivi — the classic dice board game for 2–4 players, on one device or online. Questions, bugs, or ideas are always welcome.</p>
+
+    <div class="contact">
+      <div>
+        <div class="label">Contact us</div>
+        <div class="addr">oleksiipimenov27eu@gmail.com</div>
+        <p class="reply">We usually reply within 48 hours.</p>
+      </div>
+      <a class="btn" href="mailto:oleksiipimenov27eu@gmail.com?subject=Ludo%20Pivi%20support">Email support</a>
+    </div>
+
+    <section>
+      <p class="eyebrow">Frequently asked</p>
+
+      <details open>
+        <summary>How do I play online with a friend? <span class="chev" aria-hidden="true">+</span></summary>
+        <div class="answer">On the menu tap <strong>Play online</strong> → <strong>Create room</strong>, then share the short room code with your friend. They enter the same code to join, and the match starts in real time. No account needed.</div>
+      </details>
+
+      <details>
+        <summary>Can we play on one device? <span class="chev" aria-hidden="true">+</span></summary>
+        <div class="answer">Yes. Choose <strong>2 to 4 players</strong> and pass the phone around — classic local pass-and-play, fully offline.</div>
+      </details>
+
+      <details>
+        <summary>How do I remove ads? <span class="chev" aria-hidden="true">+</span></summary>
+        <div class="answer">Tap <strong>Buy the developer a coffee</strong> on the menu. It becomes a one-time Supporter unlock that removes ads for good (and adds a golden victory salute). The full game is completely free without it.</div>
+      </details>
+
+      <details>
+        <summary>I'm a Supporter but ads came back / I switched phones <span class="chev" aria-hidden="true">+</span></summary>
+        <div class="answer">Open <strong>Settings → Restore purchases</strong>. Your Supporter status is tied to your App Store account and will be restored.</div>
+      </details>
+
+      <details>
+        <summary>Which languages are supported? <span class="chev" aria-hidden="true">+</span></summary>
+        <div class="answer">Seven — switch anytime from the menu:
+          <div class="flags">
+            <span>🇬🇧 English</span><span>🇷🇺 Русский</span><span>🇩🇪 Deutsch</span>
+            <span>🇪🇸 Español</span><span>🇺🇦 Українська</span><span>🇵🇱 Polski</span><span>🇸🇰 Slovenčina</span>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>What about my data and privacy? <span class="chev" aria-hidden="true">+</span></summary>
+        <div class="answer">Local play works fully offline. For <strong>online</strong> matches, your chosen name, moves and room code are sent in real time through a third-party cloud service only to run the match — they aren't tied to an account and aren't kept after the game. Please don't put personal information in your display name.</div>
+      </details>
+
+      <details>
+        <summary>I found a bug or have a suggestion <span class="chev" aria-hidden="true">+</span></summary>
+        <div class="answer">Email <a class="inline" href="mailto:oleksiipimenov27eu@gmail.com?subject=Ludo%20Pivi%20bug%2Fidea">oleksiipimenov27eu@gmail.com</a> with your device model, iOS/Android version, and what happened. Screenshots help a lot.</div>
+      </details>
+    </section>
+
+    <footer>
+      <span>© 2026 Ludo Pivi</span>
+      <span><a class="inline" href="mailto:oleksiipimenov27eu@gmail.com">oleksiipimenov27eu@gmail.com</a></span>
+    </footer>
+  </div>
+</body>
+</html>
